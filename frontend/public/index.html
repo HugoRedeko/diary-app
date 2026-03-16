@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой дневник</title>
+    
+    <!-- Базовые стили -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Компоненты -->
+    <link rel="stylesheet" href="css/components/calendar.css">
+    <link rel="stylesheet" href="css/components/notes.css">
+    <link rel="stylesheet" href="css/components/form.css">
+    <link rel="stylesheet" href="css/components/modal.css">
+    <link rel="stylesheet" href="css/components/theme.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="css/auth.css"> <!-- Новый файл -->
+    
+    <!-- Адаптивность -->
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div id="app"></div> <!-- Контейнер для авторизации или приложения -->
+    
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    
+    <script src="bundle.js"></script>
+</body>
+</html>

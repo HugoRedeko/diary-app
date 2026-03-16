@@ -1,0 +1,212 @@
+.notes-list-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: white;
+    border-radius: 12px;
+}
+
+.notes-header {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.notes-header h2 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.notes-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.total-count {
+    font-size: 0.8rem;
+    color: #999;
+    font-weight: normal;
+    margin-left: 0.5rem;
+}
+
+.clear-filters-btn {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.clear-filters-btn:hover {
+    background: #fee;
+    color: #e74c3c;
+}
+
+.active-filter {
+    margin-bottom: 0.75rem;
+}
+
+.filter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e3f2fd;
+    color: #2c3e50;
+    padding: 0.3rem 0.8rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    animation: slideIn 0.3s ease;
+}
+
+.remove-filter {
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    color: #999;
+    padding: 0.1rem 0.2rem;
+}
+
+.remove-filter:hover {
+    color: #e74c3c;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    background: #f8f9fa;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #3498db;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+}
+
+.notes-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    min-height: 0;
+    max-height: calc(100vh - 250px);
+}
+
+.notes-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.notes-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.notes-scroll::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.notes-scroll::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Для Firefox */
+.notes-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+.note-item {
+    padding: 1rem;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    animation: fadeIn 0.3s ease;
+}
+
+.note-item:hover {
+    background: #f8f9fa;
+    transform: translateX(4px);
+    border-color: #3498db;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.note-item h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.preview {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: box;
+    line-clamp: 2;
+    box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.note-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: #999;
+}
+
+.mood {
+    font-size: 1rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 30px;
+    background: #f0f0f0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+}
+
+.tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    background: #e8f0fe;
+    color: #2980b9;
+    border-radius: 30px;
+    font-weight: 500;
+}
+
+.no-notes {
+    text-align: center;
+    padding: 2rem;
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+}

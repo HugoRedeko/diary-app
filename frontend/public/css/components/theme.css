@@ -1,0 +1,130 @@
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 30px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    color: #2c3e50;
+}
+
+.theme-toggle:hover {
+    background: #f5f5f5;
+    border-color: #3498db;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.theme-toggle.dark {
+    background: #2c3e50;
+    border-color: #3498db;
+    color: white;
+}
+
+.theme-toggle.dark:hover {
+    background: #34495e;
+}
+
+.theme-toggle-icon { font-size: 1.2rem; }
+.theme-toggle-text { font-weight: 500; }
+
+/* Dark theme */
+body.dark-theme { background: #1a1a1a; color: #e0e0e0; }
+body.dark-theme .app { background: #1a1a1a; }
+
+/* Header dark */
+body.dark-theme header {
+    background: #2d2d2d;
+    border-color: #404040;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+body.dark-theme header h1 { color: #e0e0e0; }
+body.dark-theme .header-stats { background: #404040; color: #3498db; }
+
+/* Sidebar & Content dark */
+body.dark-theme .sidebar,
+body.dark-theme .content {
+    background: #2d2d2d;
+    border-color: #404040;
+}
+
+/* Calendar dark */
+body.dark-theme .calendar-top-bar,
+body.dark-theme .calendar-dropdown {
+    background: #2d2d2d;
+    border-color: #404040;
+}
+body.dark-theme .today-date,
+body.dark-theme .current-month { color: #e0e0e0; }
+body.dark-theme .selected-date-badge { background: #404040; color: #e0e0e0; }
+body.dark-theme .calendar-toggle-btn { background: #404040; border-color: #555; color: #e0e0e0; }
+body.dark-theme .nav-btn { background: #404040; border-color: #555; color: #e0e0e0; }
+body.dark-theme .calendar-day { background: #2d2d2d; color: #e0e0e0; }
+body.dark-theme .calendar-day.other-month { color: #666; background: #262626; }
+
+/* Notes dark */
+body.dark-theme .notes-list-container { background: #2d2d2d; }
+body.dark-theme .notes-header { background: #2d2d2d; border-color: #404040; }
+body.dark-theme .notes-header h2 { color: #e0e0e0; }
+body.dark-theme .search-input { background: #404040; border-color: #555; color: #e0e0e0; }
+body.dark-theme .note-item { background: #2d2d2d; border-color: #404040; }
+body.dark-theme .note-item h3 { color: #e0e0e0; }
+body.dark-theme .tag { background: #404040; color: #3498db; }
+
+/* Form dark */
+body.dark-theme .form-container h2 { color: #e0e0e0; }
+body.dark-theme .form-group label { color: #e0e0e0; }
+body.dark-theme .form-group input,
+body.dark-theme .form-group select,
+body.dark-theme .form-group textarea {
+    background: #404040;
+    border-color: #555;
+    color: #e0e0e0;
+}
+body.dark-theme .popular-tags { background: #333; border-color: #404040; }
+body.dark-theme .tag-selectable { background: #404040; color: #3498db; border-color: #3498db; }
+
+/* Modal dark */
+body.dark-theme .modal { background: #2d2d2d; }
+body.dark-theme .modal-header { background: #333; border-color: #404040; }
+body.dark-theme .modal-header h3 { color: #e0e0e0; }
+body.dark-theme .note-view-title { color: #e0e0e0; }
+body.dark-theme .note-view-content { background: #333; color: #e0e0e0; }
+
+/* Notifications dark */
+body.dark-theme .notification { background: #2d2d2d; }
+body.dark-theme .notification-message { color: #e0e0e0; }
+
+/* Scrollbar dark */
+body.dark-theme .notes-scroll::-webkit-scrollbar-track { background: #333; }
+body.dark-theme .notes-scroll::-webkit-scrollbar-thumb { background: #555; }
+
+.logout-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    transition: all 0.2s;
+}
+
+.logout-btn:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+
+body.dark-theme .logout-btn {
+    background: #c0392b;
+}
+
+body.dark-theme .logout-btn:hover {
+    background: #e74c3c;
+}

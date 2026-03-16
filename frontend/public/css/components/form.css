@@ -1,0 +1,170 @@
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-container h2 {
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s;
+    background: #f8f9fa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.form-group input.error,
+.form-group textarea.error {
+    border-color: #e74c3c;
+    background-color: #fff5f5;
+}
+
+.form-group input.error:focus,
+.form-group textarea.error:focus {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231,76,60,0.1);
+}
+
+.required {
+    color: #e74c3c;
+    margin-left: 0.2rem;
+}
+
+.hint {
+    display: block;
+    font-size: 0.7rem;
+    color: #999;
+    margin-top: 0.3rem;
+    font-style: italic;
+}
+
+.popular-tags {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px dashed #3498db;
+}
+
+.popular-tags span {
+    font-size: 0.85rem;
+    color: #666;
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag-selectable {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    background: white;
+    color: #3498db;
+    border: 1px solid #3498db;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.tag-selectable:hover {
+    background: #3498db;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52,152,219,0.2);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+button[type="submit"] {
+    background: #3498db;
+    color: white;
+    box-shadow: 0 4px 12px rgba(52,152,219,0.2);
+}
+
+button[type="submit"]:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(52,152,219,0.3);
+}
+
+#cancel-edit {
+    background: #95a5a6;
+    color: white;
+}
+
+#cancel-edit:hover {
+    background: #7f8c8d;
+    transform: translateY(-1px);
+}
+
+#delete-note {
+    background: #e74c3c;
+    color: white;
+}
+
+#delete-note:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+}

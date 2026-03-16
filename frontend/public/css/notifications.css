@@ -1,0 +1,63 @@
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+}
+
+.notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    animation: slideInRight 0.3s ease;
+    border-left: 4px solid;
+}
+
+.notification.error { border-left-color: #e74c3c; }
+.notification.success { border-left-color: #2ecc71; }
+.notification.info { border-left-color: #3498db; }
+
+.notification-icon { font-size: 1.2rem; }
+.notification-message {
+    flex: 1;
+    font-size: 0.9rem;
+    color: #2c3e50;
+}
+
+.notification.fade-out {
+    animation: slideOutRight 0.3s ease forwards;
+}
+
+.notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    animation: slideInRight 0.3s ease;
+    border-left: 4px solid;
+}
+
+.notification.fade-out {
+    animation: slideOutRight 0.3s ease forwards;
+}
+
+.notification-message {
+    flex: 1;
+    font-size: 0.9rem;
+    color: #2c3e50;
+    /* Стандартные свойства для переноса текста */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+}

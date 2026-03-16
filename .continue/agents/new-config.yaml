@@ -1,0 +1,23 @@
+
+name: My DeepSeek Config
+version: 1.0.0
+schema: v1
+
+models:
+    
+  # DeepSeek модель
+  - name: DeepSeek Chat
+    provider: openai
+    model: deepseek-chat
+    apiKey: sk-75d4c76ca45645fd84b94b7b6f56981c  # Вставьте ваш ключ от DeepSeek
+    apiBase: https://api.deepseek.com/v1
+  
+  # Другие модели
+  - uses: ollama/qwen2.5-coder-7b
+  - uses: anthropic/claude-4-sonnet
+    with:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+# MCP Servers (оставляем как есть)
+mcpServers:
+  - uses: anthropic/memory-mcp

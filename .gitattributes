@@ -1,0 +1,44 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# TypeScript
+*.ts text diff=typescript
+*.tsx text diff=typescript
+
+# JavaScript
+*.js text
+*.jsx text
+
+# JSON
+*.json text
+
+# HTML
+*.html text diff=html
+
+# CSS
+*.css text diff=css
+
+# Markdown
+*.md text diff=markdown
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text
+
+# Environment
+.env text
+.env.* text
+
+# Docker
+Dockerfile text
+docker-compose*.yml text
+*.yml text
+*.yaml text
+
+# Shell scripts
+*.sh text eol=lf
+*.bash text eol=lf
