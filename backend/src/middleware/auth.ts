@@ -9,33 +9,33 @@ export const authMiddleware = (
 ) => {
   try {
     const authHeader = req.header('Authorization');
-    console.log('Auth header:', authHeader); // Добавим логирование
+    console.log('Auth header:', authHeader);
     
-    const token = authHeader?.replace('Bearer ', '');
+    if (!authHeader) {
+      console.log('No Authorization header');
+      res.status(401).json({ error: 'No authorization header' });
+      return;
+    }
+
+    const token = authHeader.replace('Bearer ', '');
+    console.log('Token extracted:', token ? 'exists' : 'empty');
 
     if (!token) {
-      console.log('No token provided');
-      res.status(401).json({ error: 'Please authenticate' });
+      console.log('No token found');
+      res.status(401).json({ error: 'No token provided' });
       return;
     }
 
-    const jwtSecret = process.env.JWT_SECRET;
-    if (!jwtSecret) {
-      console.log('JWT_SECRET not configured');
-      res.status(500).json({ error: 'Server configuration error' });
-      return;
-    }
-
-    const decoded = jwt.verify(token, jwtSecret) as {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {
       id: string;
       email: string;
     };
-
-    console.log('Token decoded:', decoded);
+    
+    console.log('Token verified for user:', decoded.email);
     req.user = decoded;
     next();
   } catch (error) {
-    console.log('Auth error:', error);
+    console.error('Auth middleware error:', error);
     res.status(401).json({ error: 'Please authenticate' });
   }
 };

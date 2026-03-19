@@ -5,141 +5,50 @@ async function seedDatabase() {
   const client = await pool.connect();
   
   try {
-    console.log('🌱 Начинаем заполнение тестовыми данными...');
+    console.log('🌱 Seeding database...');
     await client.query('BEGIN');
 
-    // Получаем тестового пользователя
+    // Создаем тестового пользователя если его нет
+    const passwordHash = await bcrypt.hash('password123', 10);
     const userResult = await client.query(`
-      SELECT id FROM users WHERE email = 'test@example.com'
-    `);
-
-    if (userResult.rows.length === 0) {
-      console.log('❌ Тестовый пользователь не найден!');
-      return;
-    }
+      INSERT INTO users (id, email, password_hash, name)
+      VALUES ('11111111-1111-1111-1111-111111111111', 'test@example.com', $1, 'Тестовый Пользователь')
+      ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name
+      RETURNING id
+    `, [passwordHash]);
 
     const userId = userResult.rows[0].id;
-    console.log(`✅ Найден пользователь с ID: ${userId}`);
+    console.log('✅ Test user created/updated');
 
-    // Создаем теги
-    const tags = [
-      { name: 'личное', color: '#3498db' },
-      { name: 'работа', color: '#e74c3c' },
-      { name: 'идеи', color: '#2ecc71' },
-      { name: 'путешествия', color: '#f39c12' },
-      { name: 'здоровье', color: '#9b59b6' },
-    ];
-
-    for (const tag of tags) {
-      await client.query(`
-        INSERT INTO tags (user_id, name, color)
-        VALUES ($1, $2, $3)
-        ON CONFLICT (user_id, name) DO NOTHING
-      `, [userId, tag.name, tag.color]);
-    }
-    console.log('✅ Теги созданы');
-
-    // Создаем заметки
+    // Создаем тестовые заметки
     const notes = [
       {
-        title: 'Мой первый день в приложении',
-        content: `Сегодня я начал использовать это замечательное приложение для ведения дневника. 
-
-Очень удобно записывать свои мысли и идеи! Интерфейс простой и понятный, а календарь помогает ориентироваться по датам.
-
-Плюсы приложения:
-✓ Красивый дизайн
-✓ Удобный поиск
-✓ Поддержка тегов
-✓ Календарь
-
-Буду пользоваться!`,
+        title: 'Моя первая запись',
+        content: 'Сегодня я начал вести дневник. Это очень интересно! Планирую записывать сюда свои мысли и идеи каждый день.',
         mood: 'happy',
-        tags: ['личное'],
-        isFavorite: true,
+        tags: ['личное', 'начало'],
+        isFavorite: true
       },
       {
-        title: 'Планы на неделю',
-        content: `📋 **Рабочие задачи:**
-1. Закончить бэкенд для дневника
-2. Написать тесты
-3. Подготовить документацию
-4. Деплой на сервер
-
-🏠 **Домашние дела:**
-- Сходить в магазин
-- Убраться в квартире
-- Позвонить родителям
-
-🎯 **Цели:**
-* Прочитать книгу
-* Сходить в спортзал 3 раза`,
+        title: 'Рабочие планы',
+        content: 'Нужно закончить проект до конца недели. Основные задачи:\n1. Завершить бэкенд\n2. Написать тесты\n3. Подготовить документацию',
         mood: 'neutral',
-        tags: ['работа', 'личное'],
-        isFavorite: false,
+        tags: ['работа', 'планы'],
+        isFavorite: false
       },
       {
-        title: 'Гениальная идея!',
-        content: `💡 Придумал отличную идею для нового мобильного приложения!
-
-**Название:** MoodTracker
-**Суть:** Приложение для отслеживания настроения с интеграцией в дневник
-
-**Основные фичи:**
-• Графики настроения по дням/неделям/месяцам
-• Связь настроения с записями в дневнике
-• Статистика и аналитика
-• Напоминания
-
-**Технологии:**
-- React Native
-- Node.js
-- PostgreSQL
-- D3.js для графиков
-
-Надо обсудить с командой!`,
+        title: 'Отличная идея!',
+        content: 'Придумал как улучшить приложение - добавить статистику настроения и графики. Это будет отличная фича!',
         mood: 'excited',
-        tags: ['идеи', 'работа'],
-        isFavorite: true,
-      },
-      {
-        title: 'Выходные на море',
-        content: `🌊 Отлично провели выходные на море!
-
-Погода была прекрасная, вода теплая. Накупались от души!
-
-**Фотоотчет:**
-- Закат в пятницу - невероятный
-- Прогулка по набережной
-- Вкусный ужин в ресторане
-- Встреча рассвета
-
-Обязательно нужно повторить в следующем месяце! 🏖️`,
-        mood: 'happy',
-        tags: ['путешествия', 'личное'],
-        isFavorite: true,
+        tags: ['идеи', 'развитие'],
+        isFavorite: true
       },
       {
         title: 'Вечерние размышления',
-        content: `Сегодня был очень продуктивный день, но к вечеру сильно устал.
-
-**Что сделано:**
-✓ Закончил миграции для БД
-✓ Написал документацию
-✓ Провел код-ревью
-✓ Встретился с друзьями
-
-**Мысли:**
-Важно находить баланс между работой и отдыхом. Нужно больше времени уделять сну и здоровью.
-
-Завтра планирую:
-1. Выспаться
-2. Сходить в спортзал
-3. Поработать над новым проектом
-4. Почитать книгу`,
+        content: 'Сегодня был продуктивный день. Успел многое сделать, но чувствую усталость. Завтра нужно выспаться.',
         mood: 'tired',
-        tags: ['личное', 'здоровье'],
-        isFavorite: false,
+        tags: ['личное', 'мысли'],
+        isFavorite: false
       }
     ];
 
@@ -147,21 +56,17 @@ async function seedDatabase() {
       await client.query(`
         INSERT INTO notes (user_id, title, content, mood, tags, is_favorite)
         VALUES ($1, $2, $3, $4, $5, $6)
+        ON CONFLICT DO NOTHING
       `, [userId, note.title, note.content, note.mood, note.tags, note.isFavorite]);
     }
-    console.log(`✅ Создано ${notes.length} тестовых заметок`);
+    console.log(`✅ ${notes.length} test notes created`);
 
     await client.query('COMMIT');
-    
-    console.log('\n📊 Итог:');
-    console.log(`   👤 Пользователь: test@example.com`);
-    console.log(`   🏷️  Тегов: ${tags.length}`);
-    console.log(`   📝 Заметок: ${notes.length}`);
-    console.log('\n✨ База данных успешно заполнена!');
+    console.log('✨ Database seeded successfully!');
 
   } catch (error) {
     await client.query('ROLLBACK');
-    console.error('❌ Ошибка при заполнении данными:', error);
+    console.error('❌ Seeding failed:', error);
   } finally {
     client.release();
     await pool.end();
